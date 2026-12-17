@@ -46,10 +46,32 @@ void joGati() {
     cout << "Ky funksion ende nuk eshte shtuar.\n";
 }
  
-// ========== BASHKEPUNETORI 1 (branch: shto) ==========
-// Shkruaj funksionet poshte ketij komenti. Pastaj: Pull Request -> Merge
- 
-// ========== FUNDI 1 ==========
+void shtoStudent(Studenti lista[], int& n) {
+    if (n == MAX) {
+        cout << "Lista eshte plot.\n";
+        return;
+    }
+    Studenti s;
+    s.id = lexoNumer("ID: ", 1, 999999);
+    if (gjejIndeksin(lista, n, s.id) != -1) {
+        cout << "Kjo ID ekziston.\n";
+        return;
+    }
+    cout << "Emri: ";
+    getline(cin >> ws, s.emri);
+    s.drejtimi = (Drejtimi)lexoNumer("Drejtimi (1-Inf, 2-Eko, 3-Jur): ", 1, 3);
+    s.nota = lexoNumer("Nota (5-10): ", 5, 10);
+    lista[n] = s;
+    n++;
+}
+
+void shfaqStudentet(Studenti lista[], int n) {
+    if (n == 0) cout << "Nuk ka studente.\n";
+    for (int i = 0; i < n; i++) {
+        cout << lista[i].id << " | " << lista[i].emri << " | "
+             << emriDrejtimit(lista[i].drejtimi) << " | " << lista[i].nota << "\n";
+    }
+}
  
 // ========== BASHKEPUNETORI 2 (branch: kerko) ==========
 // Shkruaj funksionet poshte ketij komenti. Pastaj: Pull Request -> Merge
@@ -79,12 +101,10 @@ int main() {
  
         switch (zgjedhja) {
             case SHTO:
-                // Bashkepunetori 1: zevendeso rreshtin poshte
-                joGati(); // SHTO
+                shtoStudent(lista, n);
                 break;
             case SHFAQ:
-                // Bashkepunetori 1: zevendeso rreshtin poshte
-                joGati(); // SHFAQ
+                shfaqStudentet(lista, n);
                 break;
             case KERKO:
                 // Bashkepunetori 2: zevendeso rreshtin poshte
