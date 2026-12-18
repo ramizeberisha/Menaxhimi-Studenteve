@@ -73,10 +73,15 @@ void shfaqStudentet(Studenti lista[], int n) {
     }
 }
  
-// ========== BASHKEPUNETORI 2 (branch: kerko) ==========
-// Shkruaj funksionet poshte ketij komenti. Pastaj: Pull Request -> Merge
- 
-// ========== FUNDI 2 ==========
+void kerkoStudent(Studenti lista[], int n) {
+    int i = gjejIndeksin(lista, n, lexoNumer("ID: ", 1, 999999));
+    if (i == -1) {
+        cout << "Studenti nuk u gjet.\n";
+        return;
+    }
+    cout << lista[i].emri << " | " << emriDrejtimit(lista[i].drejtimi)
+         << " | " << lista[i].nota << "\n";
+}
  
 void ndryshoNoten(Studenti lista[], int n) {
     int i = gjejIndeksin(lista, n, lexoNumer("ID: ", 1, 999999));
@@ -123,8 +128,7 @@ int main() {
                 shfaqStudentet(lista, n);
                 break;
             case KERKO:
-                // Bashkepunetori 2: zevendeso rreshtin poshte
-                joGati(); // KERKO
+                kerkoStudent(lista, n);  
                 break;
             case NDRYSHO:
                 ndryshoNoten(lista, n);
