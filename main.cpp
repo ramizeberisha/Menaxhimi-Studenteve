@@ -78,10 +78,26 @@ void shfaqStudentet(Studenti lista[], int n) {
  
 // ========== FUNDI 2 ==========
  
-// ========== BASHKEPUNETORI 3 (branch: ndrysho) ==========
-// Shkruaj funksionet poshte ketij komenti. Pastaj: Pull Request -> Merge
- 
-// ========== FUNDI 3 ==========
+void ndryshoNoten(Studenti lista[], int n) {
+    int i = gjejIndeksin(lista, n, lexoNumer("ID: ", 1, 999999));
+    if (i == -1) {
+        cout << "Studenti nuk u gjet.\n";
+        return;
+    }
+    lista[i].nota = lexoNumer("Nota e re (5-10): ", 5, 10);
+}
+
+void fshijStudent(Studenti lista[], int& n) {
+    int i = gjejIndeksin(lista, n, lexoNumer("ID: ", 1, 999999));
+    if (i == -1) {
+        cout << "Studenti nuk u gjet.\n";
+        return;
+    }
+    for (int j = i; j < n - 1; j++) {
+        lista[j] = lista[j + 1];
+    }
+    n--;
+}
  
 // ========== BASHKEPUNETORI 4 (branch: statistika) ==========
 // Shkruaj funksionet poshte ketij komenti. Pastaj: Pull Request -> Merge
@@ -111,12 +127,10 @@ int main() {
                 joGati(); // KERKO
                 break;
             case NDRYSHO:
-                // Bashkepunetori 3: zevendeso rreshtin poshte
-                joGati(); // NDRYSHO
+                ndryshoNoten(lista, n);
                 break;
             case FSHIJ:
-                // Bashkepunetori 3: zevendeso rreshtin poshte
-                joGati(); // FSHIJ
+                fshijStudent(lista, n);
                 break;
             case STATISTIKA:
                 // Bashkepunetori 4: zevendeso rreshtin poshte
