@@ -22,11 +22,11 @@ Në Windows, pas kompilimit shkruani `studentet.exe` (në PowerShell `.\studente
 ## Ekipi dhe degët
 | Anëtari | Dega | Detyra |
 |---|---|---|
-| Emri 1 (udhëheqësi) | main | Pjesa kryesore |
-| Emri 2 | shto | Shtimi dhe shfaqja |
-| Emri 3 | kerko | Kërkimi |
-| Emri 4 | ndrysho | Ndryshimi dhe fshirja |
-| Emri 5 | statistika | Statistikat |
+| Ramize Berisha (udhëheqësi) | main | Pjesa kryesore |
+| Ramize Berisha| shto | Shtimi dhe shfaqja |
+| Erblin Xhemajli | kerko | Kërkimi |
+| Festim Buzaku | ndrysho | Ndryshimi dhe fshirja |
+| Djellon Kiqina| statistika | Statistikat |
 
 ## Si punojmë
 1. Secili krijon degën e vet nga `main`.
