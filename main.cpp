@@ -104,10 +104,20 @@ void fshijStudent(Studenti lista[], int& n) {
     n--;
 }
  
-// ========== BASHKEPUNETORI 4 (branch: statistika) ==========
-// Shkruaj funksionet poshte ketij komenti. Pastaj: Pull Request -> Merge
- 
-// ========== FUNDI 4 ==========
+void shfaqStatistikat(Studenti lista[], int n) {
+    if (n == 0) {
+        cout << "Nuk ka studente.\n";
+        return;
+    }
+    double shuma = 0;
+    int max = 0;
+    for (int i = 0; i < n; i++) {
+        shuma += lista[i].nota;
+        if (lista[i].nota > lista[max].nota) max = i;
+    }
+    cout << "Nota mesatare: " << shuma / n << "\n";
+    cout << "Me i miri: " << lista[max].emri << "\n";
+}
  
 int main() {
     Studenti lista[MAX];
@@ -137,8 +147,7 @@ int main() {
                 fshijStudent(lista, n);
                 break;
             case STATISTIKA:
-                // Bashkepunetori 4: zevendeso rreshtin poshte
-                joGati(); // STATISTIKA
+               shfaqStatistikat(lista, n);
                 break;
             case DIL:
                 cout << "Mirupafshim!\n";
